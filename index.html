@@ -1,1085 +1,178 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Currículo - Francisco de Assis Pereira Neto</title>
-    <link rel="icon" type="image/png" href="favicon-32x32.png">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Inter', sans-serif;
-            line-height: 1.6;
-            color: #1a202c;
-            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
-            min-height: 100vh;
-            padding: 20px;
-            position: relative;
-        }
-        
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: 
-                radial-gradient(circle at 20% 20%, rgba(71, 85, 105, 0.08) 0%, transparent 50%),
-                radial-gradient(circle at 80% 80%, rgba(51, 65, 85, 0.06) 0%, transparent 50%);
-            z-index: -1;
-        }
-        
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            background: rgba(255, 255, 255, 0.98);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 20px;
-            padding: 0;
-            box-shadow: 
-                0 20px 50px rgba(0, 0, 0, 0.1),
-                0 0 0 1px rgba(255, 255, 255, 0.1);
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .container::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, #1e293b, #334155, #475569);
-            background-size: 200% 100%;
-            animation: gradientMove 3s ease infinite;
-        }
-        
-        @keyframes gradientMove {
-            0%, 100% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-        }
-        
-        .header-section {
-            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
-            padding: 50px 40px;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .header-section::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="none"><path d="M0,100 C150,120 350,0 500,50 C650,100 850,-20 1000,30 L1000,0 L0,0 Z" fill="rgba(255,255,255,0.05)"/></svg>') no-repeat;
-            background-size: cover;
-            opacity: 0.7;
-        }
-        
-        .header-content {
-            display: flex;
-            align-items: center;
-            gap: 40px;
-            position: relative;
-            z-index: 2;
-        }
-        
-        .profile-photo {
-            position: relative;
-        }
-        
-        .profile-photo::before {
-            content: '';
-            position: absolute;
-            top: -8px;
-            left: -8px;
-            right: -8px;
-            bottom: -8px;
-            background: linear-gradient(45deg, #64748b, #475569, #334155);
-            border-radius: 50%;
-            z-index: -1;
-        }
-        
-        .profile-photo img {
-            width: 170px;
-            height: 170px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 4px solid rgba(255, 255, 255, 0.95);
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            z-index: 1;
-        }
-        
-        .profile-photo:hover img {
-            transform: scale(1.05);
-            border-color: rgba(255, 255, 255, 1);
-        }
-        
-        .header-text {
-            flex: 1;
-            color: white;
-        }
-        
-        .header-text h1 {
-            font-size: 2.8em;
-            font-weight: 700;
-            margin-bottom: 15px;
-            background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            line-height: 1.1;
-            letter-spacing: -1px;
-        }
-        
-        .subtitle {
-            font-size: 1.3em;
-            margin-bottom: 25px;
-            opacity: 0.95;
-            font-weight: 500;
-            color: #cbd5e1;
-        }
-        
-        .contact-info {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 12px;
-            list-style: none;
-        }
-        
-        .contact-info li {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 10px;
-            padding: 10px 14px;
-            transition: all 0.3s ease;
-            font-size: 0.9em;
-        }
-        
-        .contact-info li:hover {
-            background: rgba(255, 255, 255, 0.15);
-            transform: translateY(-1px);
-        }
-        
-        .contact-info a {
-            color: white;
-            text-decoration: none;
-            font-weight: 500;
-        }
-        
-        .main-content {
-            padding: 40px;
-        }
-        
-        .section {
-            margin-bottom: 50px;
-            position: relative;
-        }
-        
-        .section-title {
-            font-size: 1.9em;
-            font-weight: 700;
-            margin-bottom: 25px;
-            position: relative;
-            padding-left: 20px;
-            color: #1e293b;
-        }
-        
-        .section-title::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0;
-            bottom: 0;
-            width: 4px;
-            background: linear-gradient(135deg, #334155, #475569);
-            border-radius: 2px;
-        }
-        
-        .section-title::after {
-            content: '';
-            position: absolute;
-            left: 20px;
-            bottom: -3px;
-            width: 50px;
-            height: 2px;
-            background: linear-gradient(90deg, #334155, #475569);
-            border-radius: 1px;
-        }
-        
-        .summary-text {
-            font-size: 1.05em;
-            line-height: 1.7;
-            color: #475569;
-            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-            padding: 25px;
-            border-radius: 12px;
-            border: 1px solid #e2e8f0;
-            position: relative;
-            text-align: justify;
-        }
-        
-        .summary-text::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 2px;
-            background: linear-gradient(90deg, #334155, #475569);
-        }
-        
-        .job-grid {
-            display: grid;
-            gap: 25px;
-        }
-        
-        .job {
-            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
-            border: 1px solid #e2e8f0;
-            border-radius: 16px;
-            padding: 25px;
-            position: relative;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            overflow: hidden;
-        }
-        
-        .job::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 4px;
-            height: 100%;
-            background: linear-gradient(135deg, #334155, #475569);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-        
-        .job:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(30, 41, 59, 0.12);
-            border-color: #334155;
-        }
-        
-        .job:hover::before {
-            opacity: 1;
-        }
-        
-        .job-title {
-            font-size: 1.3em;
-            font-weight: 700;
-            color: #1e293b;
-            margin-bottom: 6px;
-        }
-        
-        .job-company {
-            font-size: 1.05em;
-            color: #475569;
-            font-weight: 600;
-            margin-bottom: 4px;
-        }
-        
-        .job-date {
-            color: #64748b;
-            font-size: 0.9em;
-            margin-bottom: 18px;
-            font-weight: 500;
-        }
-        
-        .job-description {
-            padding-left: 0;
-        }
-        
-        .job-description li {
-            margin-bottom: 10px;
-            color: #475569;
-            line-height: 1.6;
-            position: relative;
-            padding-left: 20px;
-            text-align: justify;
-        }
-        
-        .job-description li::before {
-            content: '▸';
-            position: absolute;
-            left: 0;
-            color: #334155;
-            font-weight: bold;
-        }
-        
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-        }
-        
-        .skill-category {
-            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
-            border: 1px solid #e2e8f0;
-            border-radius: 16px;
-            padding: 20px;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .skill-category::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, #334155, #475569);
-            transform: scaleX(0);
-            transform-origin: left;
-            transition: transform 0.3s ease;
-        }
-        
-        .skill-category:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(30, 41, 59, 0.1);
-            border-color: #334155;
-        }
-        
-        .skill-category:hover::before {
-            transform: scaleX(1);
-        }
-        
-        .skill-category h3 {
-            font-size: 1.2em;
-            font-weight: 700;
-            margin-bottom: 15px;
-            color: #1e293b;
-        }
-        
-        .skill-category ul {
-            list-style: none;
-        }
-        
-        .skill-category li {
-            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
-            margin-bottom: 8px;
-            padding: 10px 14px;
-            border-radius: 8px;
-            font-size: 0.9em;
-            font-weight: 500;
-            color: #334155;
-            transition: all 0.3s ease;
-            border: 1px solid transparent;
-        }
-        
-        .skill-category li:hover {
-            background: linear-gradient(135deg, #334155, #475569);
-            color: white;
-            transform: translateX(5px);
-            border-color: #334155;
-        }
-        
-        .education-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-            gap: 20px;
-        }
-        
-        .education-entry {
-            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 20px;
-            transition: all 0.3s ease;
-            position: relative;
-        }
-        
-        .education-entry::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 3px;
-            height: 100%;
-            background: linear-gradient(135deg, #334155, #475569);
-            border-radius: 0 2px 2px 0;
-        }
-        
-        .education-entry:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(30, 41, 59, 0.08);
-        }
-        
-        .degree {
-            font-size: 1.1em;
-            font-weight: 700;
-            color: #1e293b;
-            margin-bottom: 6px;
-        }
-        
-        .institution {
-            color: #475569;
-            font-weight: 600;
-            margin-bottom: 4px;
-        }
-        
-        .date {
-            color: #64748b;
-            font-size: 0.85em;
-            font-weight: 500;
-        }
-        
-        .certifications-section {
-            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-            padding: 30px;
-            border-radius: 16px;
-            border: 1px solid #e2e8f0;
-            margin-bottom: 30px;
-        }
-        
-        .cert-year-group {
-            margin-bottom: 35px;
-        }
-        
-        .cert-year-title {
-            font-size: 1.4em;
-            font-weight: 700;
-            color: #1e293b;
-            margin-bottom: 20px;
-            padding-bottom: 8px;
-            border-bottom: 2px solid #334155;
-        }
-        
-        .cert-category-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 15px;
-            margin-bottom: 20px;
-        }
-        
-        .cert-category {
-            background: white;
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            padding: 15px;
-            transition: all 0.3s ease;
-        }
-        
-        .cert-category:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 5px 15px rgba(30, 41, 59, 0.08);
-            border-color: #334155;
-        }
-        
-        .cert-category h4 {
-            font-size: 1em;
-            font-weight: 600;
-            color: #334155;
-            margin-bottom: 8px;
-        }
-        
-        .cert-institution {
-            font-size: 0.85em;
-            color: #64748b;
-            font-weight: 500;
-            margin-bottom: 4px;
-        }
-        
-        .cert-date {
-            font-size: 0.8em;
-            color: #94a3b8;
-            font-style: italic;
-        }
-        
-        .competitive-edge {
-            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
-            border: none;
-            padding: 35px;
-            margin: 40px 0;
-            border-radius: 20px;
-            position: relative;
-            overflow: hidden;
-            color: white;
-        }
-        
-        .competitive-edge::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="none"><path d="M0,100 C150,120 350,0 500,50 C650,100 850,-20 1000,30 L1000,0 L0,0 Z" fill="rgba(255,255,255,0.03)"/></svg>') no-repeat;
-            background-size: cover;
-        }
-        
-        .competitive-edge h2 {
-            color: white;
-            margin-bottom: 20px;
-            position: relative;
-            z-index: 2;
-        }
-        
-        .competitive-edge ul {
-            position: relative;
-            z-index: 2;
-        }
-        
-        .competitive-edge li {
-            margin-bottom: 12px;
-            font-weight: 500;
-            font-size: 1em;
-            padding-left: 20px;
-            position: relative;
-        }
-        
-        .competitive-edge li::before {
-            content: '✦';
-            position: absolute;
-            left: 0;
-            color: #cbd5e1;
-        }
-        
-        .leadership-entry {
-            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 20px;
-            transition: all 0.3s ease;
-        }
-        
-        .leadership-entry:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(30, 41, 59, 0.08);
-        }
-        
-        .role {
-            font-size: 1.1em;
-            font-weight: 700;
-            color: #1e293b;
-            margin-bottom: 6px;
-        }
-        
-        .organization {
-            color: #475569;
-            font-weight: 600;
-            margin-bottom: 12px;
-        }
-        
-        .footer-text {
-            text-align: center;
-            font-size: 0.95em;
-            color: #64748b;
-            margin-top: 40px;
-            padding: 25px;
-            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-            border-radius: 12px;
-            border: 1px solid #e2e8f0;
-        }
-        
-        /* Responsividade */
-        @media (max-width: 768px) {
-            .container {
-                margin: 10px;
-                border-radius: 16px;
-            }
-            
-            .header-section {
-                padding: 30px 20px;
-            }
-            
-            .header-content {
-                flex-direction: column;
-                text-align: center;
-                gap: 25px;
-            }
-            
-            .header-text h1 {
-                font-size: 2.2em;
-            }
-            
-            .profile-photo img {
-                width: 130px;
-                height: 130px;
-            }
-            
-            .main-content {
-                padding: 25px 20px;
-            }
-            
-            .section-title {
-                font-size: 1.6em;
-            }
-            
-            .skills-grid, .education-grid, .cert-category-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .contact-info {
-                grid-template-columns: 1fr;
-            }
-            
-            .certifications-section {
-                padding: 20px;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ping Pong</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0f14; overflow: hidden; }
+  canvas { display: block; width: 100%; height: 100%; }
+</style>
 </head>
 <body>
-    <div class="container">
-        <header class="header-section">
-            <div class="header-content">
-                <div class="profile-photo">
-                    <img src="1741016260820.jpg" alt="Francisco de Assis Pereira Neto">
-                </div>
-                <div class="header-text">
-                    <h1>FRANCISCO DE ASSIS PEREIRA NETO</h1>
-                    <p class="subtitle">Cientista de Dados & Engenheiro de Dados | +5 anos em Data Science & Engineering</p>
-                    <ul class="contact-info">
-                        <li>📍 Ijaci, MG - Brasil (Remoto)</li>
-                        <li>📞 <a href="tel:+5531995861974">+55 31 99586-1974</a></li>
-                        <li>✉️ <a href="mailto:francisconetodata@gmail.com">francisconetodata@gmail.com</a></li>
-                        <li>💼 <a href="https://linkedin.com/in/francisconetodata" target="_blank">LinkedIn</a></li>
-                        <li>🔗 <a href="https://github.com/francisconetodata" target="_blank">GitHub</a></li>
-                        <li>📊 <a href="https://www.kaggle.com/francisconetoinit" target="_blank">Kaggle</a></li>
-                    </ul>
-                </div>
-            </div>
-        </header>
+<canvas id="c"></canvas>
+<script>
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+let W, H;
 
-        <div class="main-content">
-            <section class="section">
-                <h2 class="section-title">Resumo Profissional</h2>
-                <p class="summary-text">
-Cientista e Engenheiro de Dados com mais de 4 anos de experiência na concepção e liderança de soluções de dados de alto impacto. Minha trajetória é marcada pela capacidade de transformar desafios de negócio complexos em ecossistemas de dados funcionais e inteligentes. Atuei com autonomia na estruturação de uma frente de inovação em IA para o volátil mercado de manipulados, onde fui responsável por todo o ciclo de vida do projeto.
-Minha atuação começa na Engenharia de Dados, onde projeto e construo a fundação para a inteligência: desde a arquitetura de pipelines ETL e Data Warehouses em ambientes multi-cloud (AWS e Azure, com forte uso de Databricks), até a garantia da integridade e disponibilidade dos dados.
-Sobre essa base sólida, aplico um espectro completo de técnicas de Ciência de Dados. Desenvolvi e implementei modelos de Machine Learning tradicionais (regressão para previsão de demanda, classificação para análise de comportamento de clientes) que otimizaram estratégias de estoque e geraram redução de custos operacionais. Paralelamente, lidero a fronteira da inovação com o desenvolvimento de agentes de IA Generativa com LangChain e arquiteturas RAG, criando sistemas que resolvem problemas de recuperação de informação antes intratáveis.
-Com mestrado em Engenharia pela UFMG, meu foco é construir e escalar soluções que não apenas respondem a perguntas, mas que capacitam a tomada de decisão estratégica e geram vantagem competitiva mensurável.                </p>
-            </section>
+function resize() {
+  const dpr = window.devicePixelRatio || 1;
+  W = window.innerWidth;
+  H = window.innerHeight;
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+window.addEventListener('resize', resize);
+resize();
 
-            <section class="section">
-                <h2 class="section-title">Experiência Profissional</h2>
-                <div class="job-grid">
-               <div class="job-grid">
-                    <div class="job">
-                        <p class="job-title">Cientista de Dados</p>
-                        <p class="job-company">Manipulação - Raia Drogasil</p>
-                        <p class="job-date">Outubro 2021 - Junho 2025 (3 anos e 8 meses)</p>
-                        <ul class="job-description">
-                            <li>Liderei com autonomia a frente de inovação em IA para solucionar o <strong>grande desafio de dados do mercado de manipulados</strong>, atuando na mentoria técnica de um estagiário e consultores.</li>
-                            <li><strong>Engenharia de Dados:</strong> Arquitetei e automatizei pipelines de dados (ETL) em ambientes multi-cloud (<strong>Azure e AWS</strong>), garantindo a integridade e disponibilidade de dados para análises críticas de negócio.</li>
-                            <li><strong>Machine Learning Tradicional:</strong> Desenvolvi e implementei modelos de <strong>regressão e classificação</strong> que melhoraram a acurácia de previsões de demanda, otimizando o estoque e reduzindo custos operacionais.</li>
-                            <li><strong>Desenvolvimento com IA Generativa:</strong> Criei agentes e soluções com <strong>Python</strong>, utilizando frameworks como <strong>LangChain e LangGraph</strong>.</li>
-                            <li><strong>Arquitetura RAG e Engenharia de Prompt:</strong> Implementei sistemas <strong>RAG</strong> com técnicas de <strong>re-ranking e chunking dinâmico</strong>, otimizados através de <strong>engenharia de prompt</strong>.</li>
-                            <li><strong>Governança e MLOps:</strong> Adotei <strong>boas práticas de governança e segurança de IA</strong>, utilizei <strong>Git</strong> para controle de versão e apliquei conceitos de <strong>LLMOps</strong> para o ciclo de vida completo dos modelos.</li>
-                            <li><strong>Prototipação e Ferramentas:</strong> Acelerei a entrega de MVPs utilizando ferramentas low-code (<strong>N8N</strong>) e gerenciei a infraestrutura de bancos de dados <strong>SQL e NoSQL</strong>.</li>
-                            <li><strong>Estratégia e Comunicação:</strong> Apresentei resultados para stakeholders e apoiei áreas de negócio no refinamento de soluções, avaliando a viabilidade técnica e estratégica de novos casos de uso em IA.</li>
-                        </ul>
-                    </div>
-                </div>
+const rand = (a, b) => a + Math.random() * (b - a);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
+const R = 9;               // raio da bola
+const PAD_T = 10;          // espessura das raquetes
+const PAD_L = () => Math.min(W, H) * 0.18;  // comprimento
+const MARGIN = 18;
 
-                    
-                    <div class="job">
-                        <p class="job-title">Pesquisador em Modelagem Preditiva e Otimização</p>
-                        <p class="job-company">Universidade Federal de Minas Gerais (UFMG)</p>
-                        <p class="job-date">Março 2020 - Dezembro 2022 (2 anos e 10 meses)</p>
-                        <ul class="job-description">
-                            <li>Desenvolveu modelos de previsão de séries temporais e algoritmos de análise estatística avançada (<strong>Modelos Lineares Mistos</strong>) em <strong>R e Python</strong> para analisar grandes volumes de dados do mercado financeiro.</li>
-                            <li>Aplicou métodos de <strong>Machine Learning</strong> para resolver problemas complexos de regressão e classificação, realizando validações rigorosas em ambientes de backtesting para garantir a robustez dos modelos.</li>
-                            <li>Culminou a pesquisa com o desenvolvimento de um <strong>sistema completo em Django</strong> para a <strong>otimização de carteiras de investimentos</strong>, com foco específico no setor elétrico brasileiro, entregando uma solução prática e aplicável.</li>
-                        </ul>
-                    </div>
+const ball = { x: 0, y: 0, vx: 0, vy: 0, trail: [] };
 
-                    
-                    <div class="job">
-                        <p class="job-title">Assistente Administrativo</p>
-                        <p class="job-company">TBI Segurança</p>
-                        <p class="job-date">Novembro 2018 - Março 2019 (5 meses)</p>
-                        <ul class="job-description">
-                            <li>Otimizou análise de dados jurídicos utilizando Excel avançado (Tabelas Dinâmicas, Power Query).</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
+function launch() {
+  ball.x = W / 2;
+  ball.y = H / 2;
+  const angle = rand(0, Math.PI * 2);
+  const speed = Math.min(W, H) * 0.012 + 4;
+  ball.vx = Math.cos(angle) * speed;
+  ball.vy = Math.sin(angle) * speed;
+  ball.trail = [];
+}
+launch();
 
-              <section class="section">
-                <h2 class="section-title">Competências Técnicas</h2>
-                <div class="skills-grid">
-                    <div class="skill-category">
-                        <h3>Linguagens & Bancos de Dados</h3>
-                        <ul>
-                            <li><strong>Python</strong> (Desenvolvimento de Software, Pandas, Scikit-learn)</li>
-                            <li><strong>SQL</strong> (Bancos de Dados Relacionais)</li>
-                            <li><strong>NoSQL</strong> (Bancos de Dados Não Relacionais, ex: MongoDB)</li>
-                            <li>R</li>
-                            <li>Java</li>
-                        </ul>
-                    </div>
-                    <div class="skill-category">
-                        <h3>Data Science & IA Generativa</h3>
-                        <ul>
-                            <li><strong>Conceitos:</strong> Machine Learning, NLP, Agentes Inteligentes</li>
-                            <li><strong>Técnicas:</strong> RAG (Re-ranking, Chunking), Engenharia de Prompt</li>
-                            <li><strong>Modelagem:</strong> Análise Preditiva, Regressão, Classificação</li>
-                            <li><strong>Governança de IA:</strong> Métricas de LLMs, Explicabilidade (XAI)</li>
-                            <li>Deep Learning (PyTorch)</li>
-                        </ul>
-                    </div>
-                    <div class="skill-category">
-                        <h3>Engenharia de Dados & Cloud</h3>
-                        <ul>
-                            <li><strong>Cloud:</strong> AWS (Serviços de IA/ML), Azure (Databricks)</li>
-                            <li><strong>Engenharia:</strong> Pipelines de Dados (ETL), Data Warehouse</li>
-                            <li><strong>DevOps & MLOps:</strong> Docker, Containerização, LLMOps</li>
-                            <li>Microsoft Fabric</li>
-                            <li>Automação de Processos</li>
-                        </ul>
-                    </div>
-                    <div class="skill-category">
-                        <h3>Frameworks & Ferramentas de GenAI</h3>
-                        <ul>
-                            <li><strong>Frameworks de IA:</strong> LangChain, CrewAI, AutoGen, LangGraph</li>
-                            <li><strong>Low-Code GenAI:</strong> N8N, Langflow, Flowise</li>
-                            <li><strong>APIs & Web:</strong> FastAPI, Django, Streamlit</li>
-                            <li><strong>Versionamento:</strong> Git / GitHub</li>
-                            <li>Power Platform (Power Automate, Power Apps)</li>
-                        </ul>
-                    </div>
-                    <div class="skill-category">
-                        <h3>BI & Visualização</h3>
-                        <ul>
-                            <li>Power BI & Dashboards Interativos</li>
-                            <li>Storytelling com Dados</li>
-                            <li>Plotly & Streamlit</li>
-                            <li>Monitoramento de KPIs</li>
-                            <li>Análise Exploratória</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
+// 4 raquetes automáticas, uma em cada lado da tela
+const pads = {
+  left:   { pos: H / 2, hue: 190 },
+  right:  { pos: H / 2, hue: 330 },
+  top:    { pos: W / 2, hue: 60  },
+  bottom: { pos: W / 2, hue: 130 },
+};
 
-            
-<section class="section">
-    <h2 class="section-title">Formação Acadêmica</h2>
-    <div class="education-grid">
-        <div class="education-entry">
-          <p class="degree">Pós-graduação Lato Sensu - Especialização, Direito Digital e Proteção de Dados</p> 
-            <p class="institution">Gran Faculdade | Graduação e Pós</p> 
-            <p class="date">2024 - 2025</p> 
-        </div>
-        <div class="education-entry">
-            <p class="degree">Pós-graduação Lato Sensu - Especialização, Segurança da Informação</p> 
-            <p class="institution">Gran Faculdade | Graduação e Pós</p>
-         <p class="date">2024 - 2025</p> 
-        </div>
-        <div class="education-entry">
-            <p class="degree">Mestrado em Engenharia de Produção</p>
-            <p class="institution">Universidade Federal de Minas Gerais (UFMG)</p> 
-            <p class="date">2020 - 2022</p> 
-        </div>
-        <div class="education-entry">
-            <p class="degree">Bacharelado em Engenharia Mecânica</p> 
-            <p class="institution">Universidade Federal de Minas Gerais (UFMG)</p> 
-            <p class="date">2014 - 2019</p> 
-        </div>
-    </div>
-</section>
+function movePad(p, target, max) {
+  // segue a bola com um pouco de erro e atraso, para parecer natural
+  p.pos += clamp((target - p.pos) * 0.08, -max, max);
+}
 
-  <section class="section">
-    <h2 class="section-title">Certificações e Especializações</h2>
-    <div class="certifications-section">
-        
-        <div class="cert-year-group">
-            <h3 class="cert-year-title">2025</h3>
-            <div class="cert-category-grid">
-                <div class="cert-category">
-                    <h4>Crie Agentes de Inteligência Artificial: do Zero ao Deploy</h4>
-                    <p class="cert-institution">EIA</p>
-                    <p class="cert-date">Julho 2025</p>
-                </div>
-                <div class="cert-category">
-                    <h4>Curso de LaTeX completo do básico ao avançado</h4>
-                    <p class="cert-institution">Udemy</p>
-                    <p class="cert-date">Julho 2025</p>
-                </div>
-                <div class="cert-category">
-                    <h4>Dominando o Databricks com Spark e Pyspark</h4>
-                    <p class="cert-institution">EIA</p>
-                    <p class="cert-date">Julho 2025</p>
-                </div>
-                <div class="cert-category">
-                    <h4>Dominando o DeepSeek: Integração de IA, App Web e Deploy</h4>
-                    <p class="cert-institution">Udemy</p>
-                    <p class="cert-date">Julho 2025</p>
-                </div>
-                <div class="cert-category">
-                    <h4>Engenharia de Dados com Apache Iceberg e Spark</h4>
-                    <p class="cert-institution">EIA</p>
-                    <p class="cert-date">Julho 2025</p>
-                </div>
-                <div class="cert-category">
-                    <h4>Fundamentos de Inteligência Artificial Moderna 2025</h4>
-                    <p class="cert-institution">EIA</p>
-                    <p class="cert-date">Julho 2025</p>
-                </div>
-                <div class="cert-category">
-                    <h4>Gestão do Tempo para Alta Performance</h4>
-                    <p class="cert-institution">Udemy</p>
-                    <p class="cert-date">Julho 2025</p>
-                </div>
-                <div class="cert-category">
-                    <h4>Gestão Ágil com Scrum</h4>
-                    <p class="cert-institution">Udemy</p>
-                    <p class="cert-date">Julho 2025</p>
-                </div>
-                <div class="cert-category">
-                    <h4>IA para Investimentos: Crie Soluções Multi-Agentes com LLMs</h4>
-                    <p class="cert-institution">EIA</p>
-                    <p class="cert-date">Julho 2025</p>
-                </div>
-                <div class="cert-category">
-                    <h4>LangChain: Crie Aplicações de IA Generativa com LLMs</h4>
-                    <p class="cert-institution">EIA</p>
-                    <p class="cert-date">Julho 2025</p>
-                </div>
-                <div class="cert-category">
-                    <h4>MCP na Prática: Crie Agentes LLM Conectados e Inteligente</h4>
-                    <p class="cert-institution">EIA</p>
-                    <p class="cert-date">Julho 2025</p>
-                </div>
-                <div class="cert-category">
-                    <h4>Otimização em Python: Pesquisa Operacional</h4>
-                    <p class="cert-institution">Udemy</p>
-                    <p class="cert-date">Julho 2025</p>
-                </div>
+function bounceSpeedUp() {
+  const s = Math.hypot(ball.vx, ball.vy);
+  const limit = Math.min(W, H) * 0.03 + 6;
+  const ns = Math.min(s * 1.03, limit);
+  const a = Math.atan2(ball.vy, ball.vx) + rand(-0.25, 0.25); // desvio aleatório
+  ball.vx = Math.cos(a) * ns;
+  ball.vy = Math.sin(a) * ns;
+}
 
-                <div class="cert-category">
-                    <h4>Aprenda Python do Zero Criando 10 Projetos de IA Generativa</h4>
-                    <p class="cert-institution">Udemy</p>
-                    <p class="cert-date">Junho 2025</p>
-                </div>
-                <div class="cert-category">
-                    <h4>FastAPI - The Complete Course 2025 (Beginner + Advanced)</h4>
-                    <p class="cert-institution">Udemy</p>
-                    <p class="cert-date">Junho 2025</p>
-                </div>
-                <div class="cert-category">
-                    <h4>LangChain Mastery: Build GenAI Apps with LangChain & Pinecone</h4>
-                    <p class="cert-institution">Udemy</p>
-                    <p class="cert-date">Junho 2025</p>
-                </div>
-                <div class="cert-category">
-                    <h4>Learn Streamlit Python</h4>
-                    <p class="cert-institution">Udemy</p>
-                    <p class="cert-date">Junho 2025</p>
-                </div>
-                <div class="cert-category">
-                    <h4>PyTorch for Deep Learning Bootcamp</h4>
-                    <p class="cert-institution">Udemy</p>
-                    <p class="cert-date">Junho 2025</p>
-                </div>
-                <div class="cert-category">
-                    <h4>Super Academia Data Warehouse - 7 cursos em 1</h4>
-                    <p class="cert-institution">Udemy</p>
-                    <p class="cert-date">Junho 2025</p>
-                </div>
+function update() {
+  const len = PAD_L();
+  const half = len / 2;
+  const maxMove = 7;
 
-                <div class="cert-category">
-                    <h4>Governança de Dados</h4>
-                    <p class="cert-institution">Enap</p>
-                    <p class="cert-date">Março 2025</p>
-                </div>
-                <div class="cert-category">
-                    <h4>Fundamentos da Lei Geral de Proteção de Dados</h4>
-                    <p class="cert-institution">Enap</p>
-                    <p class="cert-date">Março 2025</p>
-                </div>
-                <div class="cert-category">
-                    <h4>Processamento de Linguagem Natural</h4>
-                    <p class="cert-institution">Enap</p>
-                    <p class="cert-date">Março 2025</p>
-                </div>
-                <div class="cert-category">
-                    <h4>Fundamentos da Visão Computacional - IA do Azure</h4>
-                    <p class="cert-institution">Enap</p>
-                    <p class="cert-date">Março 2025</p>
-                </div>
-                <div class="cert-category">
-                    <h4>Storytelling com Dados para Comunicação Profissional</h4>
-                    <p class="cert-institution">Enap</p>
-                    <p class="cert-date">Março 2025</p>
-                </div>
-                <div class="cert-category">
-                    <h4>Ética em IA</h4>
-                    <p class="cert-institution">Enap</p>
-                    <p class="cert-date">Março 2025</p>
-                </div>
-                <div class="cert-category">
-                    <h4>SUPER ACADEMIA BI - 19 cursos em 1</h4>
-                    <p class="cert-institution">Udemy</p>
-                    <p class="cert-date">Fevereiro 2025</p>
-                </div>
-                <div class="cert-category">
-                    <h4>Complete Data Science, Machine Learning, DL, NLP Bootcamp</h4>
-                    <p class="cert-institution">KRISHAI Technologies</p>
-                    <p class="cert-date">Fevereiro 2025</p>
-                </div>
-                <div class="cert-category">
-                    <h4>Super Academia Engenharia de Dados - 9 cursos em 1</h4>
-                    <p class="cert-institution">Udemy</p>
-                    <p class="cert-date">Janeiro 2025</p>
-                </div>
-                <div class="cert-category">
-                    <h4>Microsoft Fabric - Arquitetura e Engenharia de Dados</h4>
-                    <p class="cert-institution">Udemy</p>
-                    <p class="cert-date">Janeiro 2025</p>
-                </div>
-                <div class="cert-category">
-                    <h4>Azure Databricks & Spark For Data Engineers</h4>
-                    <p class="cert-institution">Udemy</p>
-                    <p class="cert-date">Janeiro 2025</p>
-                </div>
-                <div class="cert-category">
-                    <h4>LLM Mastery: Hands-on Code, Align and Master LLMs</h4>
-                    <p class="cert-institution">Udemy</p>
-                    <p class="cert-date">Janeiro 2025</p>
-                </div>
-                <div class="cert-category">
-                    <h4>Become an LLM Engineer in 8 weeks</h4>
-                    <p class="cert-institution">Udemy</p>
-                    <p class="cert-date">Janeiro 2025</p>
-                </div>
-            </div>
-        </div>
+  movePad(pads.left,   ball.y + rand(-12, 12), maxMove);
+  movePad(pads.right,  ball.y + rand(-12, 12), maxMove);
+  movePad(pads.top,    ball.x + rand(-12, 12), maxMove);
+  movePad(pads.bottom, ball.x + rand(-12, 12), maxMove);
 
-        <div class="cert-year-group">
-            <h3 class="cert-year-title">2024</h3>
-            <div class="cert-category-grid">
-                <div class="cert-category">
-                    <h4>Complete Ethical Hacking Bootcamp</h4>
-                    <p class="cert-institution">Udemy</p>
-                    <p class="cert-date">Agosto 2024</p>
-                </div>
-                <div class="cert-category">
-                    <h4>Programação Concorrente e Assíncrona com Python</h4>
-                    <p class="cert-institution">Geek University</p>
-                    <p class="cert-date">Março 2024</p>
-                </div>
-            </div>
-        </div>
+  for (const k in pads) {
+    const lim = (k === 'left' || k === 'right') ? H : W;
+    pads[k].pos = clamp(pads[k].pos, half, lim - half);
+  }
 
-        <div class="cert-year-group">
-            <h3 class="cert-year-title">2022-2023</h3>
-            <div class="cert-category-grid">
-                <div class="cert-category">
-                    <h4>Aprenda DOCKER do Zero ao Avançado</h4>
-                    <p class="cert-institution">Udemy</p>
-                    <p class="cert-date">Fevereiro 2023</p>
-                </div>
-                <div class="cert-category">
-                    <h4>Java COMPLETO Programação Orientada a Objetos</h4>
-                    <p class="cert-institution">Udemy</p>
-                    <p class="cert-date">Dezembro 2022</p>
-                </div>
-                <div class="cert-category">
-                    <h4>Supervised Machine Learning: Regression and Classification</h4>
-                    <p class="cert-institution">DeepLearning.AI</p>
-                    <p class="cert-date">Dezembro 2022</p>
-                </div>
-                <div class="cert-category">
-                    <h4>Curso de Django Web Framework e Django Rest Framework</h4>
-                    <p class="cert-institution">Udemy</p>
-                    <p class="cert-date">Julho 2022</p>
-                </div>
-                <div class="cert-category">
-                    <h4>Docker para Desenvolvedores (Docker Swarm e Kubernetes)</h4>
-                    <p class="cert-institution">Udemy</p>
-                    <p class="cert-date">Junho 2022</p>
-                </div>
-                <div class="cert-category">
-                    <h4>Curso de Python 3 do Básico Ao Avançado</h4>
-                    <p class="cert-institution">Udemy</p>
-                    <p class="cert-date">Fevereiro 2022</p>
-                </div>
-            </div>
-        </div>
+  ball.x += ball.vx;
+  ball.y += ball.vy;
 
-        <div class="cert-year-group">
-            <h3 class="cert-year-title">2020-2021</h3>
-            <div class="cert-category-grid">
-                <div class="cert-category">
-                    <h4>Microsoft Power BI Para Data Science, Versão 2.0</h4>
-                    <p class="cert-institution">Data Science Academy</p>
-                    <p class="cert-date">Setembro 2021</p>
-                </div>
-                <div class="cert-category">
-                    <h4>Python Fundamentos Para Análise de Dados 3.0</h4>
-                    <p class="cert-institution">Data Science Academy</p>
-                    <p class="cert-date">Setembro 2021</p>
-                </div>
-                <div class="cert-category">
-                    <h4>The Data Scientist's Toolbox</h4>
-                    <p class="cert-institution">Johns Hopkins University</p>
-                    <p class="cert-date">Abril 2021</p>
-                </div>
-                <div class="cert-category">
-                    <h4>Formação Cientista de Dados com Python e R</h4>
-                    <p class="cert-institution">Udemy</p>
-                    <p class="cert-date">Julho 2020</p>
-                </div>
-                <div class="cert-category">
-                    <h4>Séries Temporais e Análises Preditivas: O curso completo</h4>
-                    <p class="cert-institution">Udemy</p>
-                    <p class="cert-date">Julho 2020</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+  const hit = (pos, c) => Math.abs(c - pos) <= half + R;
 
-            <section class="section">
-                <h2 class="section-title">Liderança e Voluntariado</h2>
-                <div class="leadership-entry">
-                    <p class="role">Presidente, Tesoureiro e Diretor</p>
-                    <p class="organization">Rotaract Club BH-Leste</p>
-                    <p>Liderou equipes multidisciplinares no planejamento e execução de projetos de impacto social. Desenvolveu competências em gestão de pessoas, planejamento estratégico e orçamentário.</p>
-                </div>
-            </section>
-            
-            <section class="competitive-edge">
-                <h2 class="section-title" style="border-bottom: none; color: white; padding-left: 0;">Diferenciais Competitivos</h2>
-                <ul>
-                    <li><strong>Perfil Híbrido:</strong> Combinação única de Engenharia e Ciência de Dados</li>
-                    <li><strong>Ciclo Completo:</strong> Experiência desde ETL até modelos em produção</li>
-                    <li><strong>Impacto Mensurável:</strong> Histórico de resultados quantificados em eficiência e custos</li>
-                    <li><strong>Tecnologias Emergentes:</strong> Especialização em LLMs e AI Engineering</li>
-                    <li><strong>Liderança Técnica:</strong> Experiência em gestão de projetos e equipes</li>
-                    <li><strong>Formação Sólida:</strong> Mestrado em Engenharia pela UFMG</li>
-                    <li><strong>Atualização Constante:</strong> +40 certificações recentes em tecnologias de ponta</li>
-                </ul>
-            </section>
+  // esquerda
+  if (ball.x - R <= MARGIN + PAD_T && ball.vx < 0) {
+    if (hit(pads.left.pos, ball.y)) { ball.x = MARGIN + PAD_T + R; ball.vx *= -1; bounceSpeedUp(); }
+    else if (ball.x < -R) launch();
+  }
+  // direita
+  if (ball.x + R >= W - MARGIN - PAD_T && ball.vx > 0) {
+    if (hit(pads.right.pos, ball.y)) { ball.x = W - MARGIN - PAD_T - R; ball.vx *= -1; bounceSpeedUp(); }
+    else if (ball.x > W + R) launch();
+  }
+  // topo
+  if (ball.y - R <= MARGIN + PAD_T && ball.vy < 0) {
+    if (hit(pads.top.pos, ball.x)) { ball.y = MARGIN + PAD_T + R; ball.vy *= -1; bounceSpeedUp(); }
+    else if (ball.y < -R) launch();
+  }
+  // baixo
+  if (ball.y + R >= H - MARGIN - PAD_T && ball.vy > 0) {
+    if (hit(pads.bottom.pos, ball.x)) { ball.y = H - MARGIN - PAD_T - R; ball.vy *= -1; bounceSpeedUp(); }
+    else if (ball.y > H + R) launch();
+  }
 
-            <footer>
-                <p class="footer-text">
-                    <strong>Disponibilidade para início imediato e trabalho remoto.</strong><br>
-                    Última atualização deste currículo: 30 de julho de 2025.
-                </p>
-            </footer>
-        </div>
-    </div>
+  // garante que a bola nunca fique presa em movimento quase reto
+  if (Math.abs(ball.vx) < 1.5) ball.vx = ball.vx < 0 ? -1.5 : 1.5;
+  if (Math.abs(ball.vy) < 1.5) ball.vy = ball.vy < 0 ? -1.5 : 1.5;
+
+  ball.trail.push({ x: ball.x, y: ball.y });
+  if (ball.trail.length > 22) ball.trail.shift();
+}
+
+function draw() {
+  ctx.fillStyle = 'rgba(11, 15, 20, 0.35)';
+  ctx.fillRect(0, 0, W, H);
+
+  // linhas centrais
+  ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+  ctx.setLineDash([8, 14]);
+  ctx.beginPath();
+  ctx.moveTo(W / 2, 0); ctx.lineTo(W / 2, H);
+  ctx.moveTo(0, H / 2); ctx.lineTo(W, H / 2);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // rastro
+  ball.trail.forEach((t, i) => {
+    const a = i / ball.trail.length;
+    ctx.fillStyle = `rgba(255,255,255,${a * 0.25})`;
+    ctx.beginPath();
+    ctx.arc(t.x, t.y, R * a, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  // raquetes
+  const len = PAD_L();
+  const rect = (x, y, w, h, hue) => {
+    ctx.fillStyle = `hsl(${hue} 90% 65%)`;
+    ctx.shadowColor = `hsl(${hue} 90% 65%)`;
+    ctx.shadowBlur = 14;
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, 5);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+  };
+  rect(MARGIN, pads.left.pos - len / 2, PAD_T, len, pads.left.hue);
+  rect(W - MARGIN - PAD_T, pads.right.pos - len / 2, PAD_T, len, pads.right.hue);
+  rect(pads.top.pos - len / 2, MARGIN, len, PAD_T, pads.top.hue);
+  rect(pads.bottom.pos - len / 2, H - MARGIN - PAD_T, len, PAD_T, pads.bottom.hue);
+
+  // bola
+  ctx.fillStyle = '#fff';
+  ctx.shadowColor = '#fff';
+  ctx.shadowBlur = 18;
+  ctx.beginPath();
+  ctx.arc(ball.x, ball.y, R, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.shadowBlur = 0;
+}
+
+function loop() {
+  update();
+  draw();
+  requestAnimationFrame(loop);
+}
+loop();
+</script>
 </body>
-</html>
 </html>
